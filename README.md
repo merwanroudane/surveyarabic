@@ -1,8 +1,13 @@
 # ArabicSurveyAnalyzer — محلل الاستبيانات العربية
 
+[![PyPI](https://img.shields.io/pypi/v/arabic-survey-analyzer?color=FFB300&label=PyPI)](https://pypi.org/project/arabic-survey-analyzer/)
 [![Repo](https://img.shields.io/badge/GitHub-merwanroudane%2Fsurveyarabic-1f3864)](https://github.com/merwanroudane/surveyarabic)
+[![Docs](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-GitHub%20Pages-FF8A65)](https://merwanroudane.github.io/surveyarabic/)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.9-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+🌐 **الموقع التوثيقي الكامل (نتائج + تفسير + مفاهيم + دفتر تطبيقي):**
+<https://merwanroudane.github.io/surveyarabic/>
 
 مكتبة Python ذكية لتحليل الاستبيانات باللغة العربية: من ملف Excel/CSV إلى
 تقرير عربي أكاديمي كامل (Word + Excel + JSON + رسوم بيانية) في سطور قليلة.
