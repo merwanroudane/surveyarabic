@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated demo outputs (reproduce with examples/run_demo.py)
+examples/output/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

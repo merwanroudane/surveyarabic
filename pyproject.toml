@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabic-survey-analyzer"
+version = "0.1.0"
+description = "Smart Arabic survey analysis: Likert, reliability, validity, inferential tests, open-text analysis and automatic Arabic Word/Excel reports"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Dr Merwan Roudane", email = "merwanroudane920@gmail.com" }]
+keywords = [
+    "survey", "arabic", "likert", "cronbach-alpha", "mcdonald-omega",
+    "questionnaire", "statistics", "reliability", "validity",
+    "factor-analysis", "sentiment-analysis", "rtl", "word-report",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Natural Language :: Arabic",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pandas>=1.5",
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "statsmodels>=0.13",
+    "factor_analyzer>=0.4",
+    "matplotlib>=3.5",
+    "openpyxl>=3.0",
+    "python-docx>=0.8.11",
+    "arabic-reshaper>=2.1",
+    "python-bidi>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/merwanroudane/surveyarabic"
+Repository = "https://github.com/merwanroudane/surveyarabic"
+Issues = "https://github.com/merwanroudane/surveyarabic/issues"
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30", "plotly>=5.0"]
+ai = ["anthropic>=0.40"]
+
+[tool.setuptools]
+packages = ["arabic_survey_analyzer"]
