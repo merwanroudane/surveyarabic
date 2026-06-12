@@ -19,3 +19,10 @@ Thumbs.db
 
 # Local working notes
 ArabicSurveyAnalyzer_Project_Proposal_AR.txt
+
+# Notebook execution artifacts (regenerate with tools/make_notebook.py)
+examples/full_example_ar.html
+examples/notebook_charts/
+examples/output_notebook/
+examples/nb_tmp/
+.claude/
