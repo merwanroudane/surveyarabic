@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النتائج الكاملة — ArabicSurveyAnalyzer</title>
+<meta name="description" content="ArabicSurveyAnalyzer — مكتبة بايثون لتحليل الاستبيانات العربية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+</head>
+<body>
+<nav class="topbar">
+  <span class="brand">📊 Arabic<span>Survey</span>Analyzer</span>
+  <a class="nl " href="index.html">الرئيسية</a>
+  <a class="nl active" href="results.html">النتائج والتفسير</a>
+  <a class="nl " href="concepts.html">المفاهيم الإحصائية</a>
+  <a class="nl " href="notebook.html">الدفتر التطبيقي</a>
+  <a class="nl" href="https://pypi.org/project/arabic-survey-analyzer/" target="_blank">PyPI ⬇</a>
+  <a class="nl" href="https://github.com/merwanroudane/surveyarabic" target="_blank">GitHub ⭐</a>
+</nav>
+
+<header class="hero" style="padding:2.6rem 6vw 3rem">
+  <h1>🔎 النتائج الكاملة مع التفسير</h1>
+  <p class="tag">كل جداول ورسوم المثال التطبيقي (استبيان جودة الخدمة، n = 220) كما تنتجها
+  المكتبة آلياً، مع التفسير الأكاديمي العربي لكل خطوة.</p>
+</header>
+<main>
+<div class="toc">
+  <a href="#sample">العينة</a><a href="#desc">الوصفي</a><a href="#dims">المحاور</a>
+  <a href="#quality">جودة البيانات</a><a href="#rel">الثبات</a><a href="#valid">الصدق</a>
+  <a href="#tests">الفروق</a><a href="#corr">الارتباط والانحدار</a><a href="#text">الإجابات المفتوحة</a>
+</div>
+
+<section class="card" id="sample">
+  <h2><span class="chip">١</span> وصف العينة</h2>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المؤشر</th>
+      <th>القيمة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>عدد المشاركين</td>
+      <td>220</td>
+    </tr>
+    <tr>
+      <td>عدد المتغيرات</td>
+      <td>15</td>
+    </tr>
+    <tr>
+      <td>عدد القيم المفقودة</td>
+      <td>51</td>
+    </tr>
+    <tr>
+      <td>نسبة القيم المفقودة %</td>
+      <td>1.55</td>
+    </tr>
+    <tr>
+      <td>عدد الصفوف المكتملة</td>
+      <td>172</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="figgrid">
+    <figure class="fig"><img src="assets/charts/demo_gender.png" alt="توزيع أفراد العينة حسب الجنس" loading="lazy"><figcaption>توزيع أفراد العينة حسب الجنس</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/demo_age.png" alt="توزيع أفراد العينة حسب العمر" loading="lazy"><figcaption>توزيع أفراد العينة حسب العمر</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/demo_edu.png" alt="توزيع أفراد العينة حسب المستوى التعليمي" loading="lazy"><figcaption>توزيع أفراد العينة حسب المستوى التعليمي</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/demo_exp.png" alt="توزيع أفراد العينة حسب سنوات الخبرة" loading="lazy"><figcaption>توزيع أفراد العينة حسب سنوات الخبرة</figcaption></figure>
+  </div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> تكوّنت عينة الدراسة من 220 مشاركاً بنسبة اكتمال مرتفعة؛ يغلب الذكور قليلاً، وتتركز الأعمار في الفئة 25–35 سنة، ويحمل نصف المشاركين تقريباً درجة البكالوريوس، وهو توزيع مناسب لتعميم نتائج استبيانات الخدمات.</div>
+</section>
+
+<section class="card alt" id="desc">
+  <h2><span class="chip">٢</span> التحليل الوصفي للفقرات</h2>
+  <p>لكل فقرة: المتوسط الحسابي والانحراف المعياري والوسيط والمنوال، مع ترتيب الفقرات
+  وتفسير مستوى الموافقة وفق أثلاث مدى المقياس (منخفض ≤ 2.33، متوسط ≤ 3.67، مرتفع &gt; 3.67).</p>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>الفقرة</th>
+      <th>نص الفقرة</th>
+      <th>العدد</th>
+      <th>المتوسط الحسابي</th>
+      <th>الانحراف المعياري</th>
+      <th>الوسيط</th>
+      <th>المنوال</th>
+      <th>أقل قيمة</th>
+      <th>أكبر قيمة</th>
+      <th>الترتيب</th>
+      <th>مستوى الموافقة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Q1</td>
+      <td>Q1</td>
+      <td>220</td>
+      <td>3.932</td>
+      <td>0.896</td>
+      <td>4</td>
+      <td>4</td>
+      <td>2</td>
+      <td>5</td>
+      <td>2</td>
+      <td>مرتفع</td>
+    </tr>
+    <tr>
+      <td>Q2</td>
+      <td>Q2</td>
+      <td>214</td>
+      <td>3.827</td>
+      <td>0.852</td>
+      <td>4</td>
+      <td>4</td>
+      <td>2</td>
+      <td>5</td>
+      <td>5</td>
+      <td>مرتفع</td>
+    </tr>
+    <tr>
+      <td>Q3</td>
+      <td>Q3</td>
+      <td>220</td>
+      <td>4.1</td>
+      <td>0.833</td>
+      <td>4</td>
+      <td>4</td>
+      <td>1</td>
+      <td>5</td>
+      <td>1</td>
+      <td>مرتفع</td>
+    </tr>
+    <tr>
+      <td>Q4</td>
+      <td>Q4</td>
+      <td>220</td>
+      <td>3.864</td>
+      <td>0.911</td>
+      <td>4</td>
+      <td>4</td>
+      <td>1</td>
+      <td>5</td>
+      <td>4</td>
+      <td>مرتفع</td>
+    </tr>
+    <tr>
+      <td>Q5</td>
+      <td>Q5</td>
+      <td>214</td>
+      <td>3.346</td>
+      <td>1.022</td>
+      <td>3</td>
+      <td>4</td>
+      <td>1</td>
+      <td>5</td>
+      <td>9</td>
+      <td>متوسط</td>
+    </tr>
+    <tr>
+      <td>Q6</td>
+      <td>Q6</td>
+      <td>220</td>
+      <td>3.414</td>
+      <td>1.028</td>
+      <td>3</td>
+      <td>4</td>
+      <td>1</td>
+      <td>5</td>
+      <td>8</td>
+      <td>متوسط</td>
+    </tr>
+    <tr>
+      <td>Q7</td>
+      <td>Q7</td>
+      <td>220</td>
+      <td>3.286</td>
+      <td>1.058</td>
+      <td>3</td>
+      <td>3</td>
+      <td>1</td>
+      <td>5</td>
+      <td>10</td>
+      <td>متوسط</td>
+    </tr>
+    <tr>
+      <td>Q8</td>
+      <td>Q8</td>
+      <td>220</td>
+      <td>3.768</td>
+      <td>0.929</td>
+      <td>4</td>
+      <td>4</td>
+      <td>1</td>
+      <td>5</td>
+      <td>6</td>
+      <td>مرتفع</td>
+    </tr>
+    <tr>
+      <td>Q9</td>
+      <td>Q9</td>
+      <td>214</td>
+      <td>3.692</td>
+      <td>0.992</td>
+      <td>4</td>
+      <td>4</td>
+      <td>1</td>
+      <td>5</td>
+      <td>7</td>
+      <td>مرتفع</td>
+    </tr>
+    <tr>
+      <td>Q10</td>
+      <td>Q10</td>
+      <td>220</td>
+      <td>3.873</td>
+      <td>0.898</td>
+      <td>4</td>
+      <td>4</td>
+      <td>2</td>
+      <td>5</td>
+      <td>3</td>
+      <td>مرتفع</td>
+    </tr>
+  </tbody>
+</table></div>
+  <figure class="fig"><img src="assets/charts/likert_items.png" alt="مخطط الشرائط المتباعد: نسب الاستجابة لكل فقرة (العتبة عند الصفر تفصل الموافقة عن عدمها)" loading="lazy"><figcaption>مخطط الشرائط المتباعد: نسب الاستجابة لكل فقرة (العتبة عند الصفر تفصل الموافقة عن عدمها)</figcaption></figure>
+  <figure class="fig"><img src="assets/charts/item_means.png" alt="المتوسطات الحسابية للفقرات مع أشرطة الخطأ (الانحراف المعياري)" loading="lazy"><figcaption>المتوسطات الحسابية للفقرات مع أشرطة الخطأ (الانحراف المعياري)</figcaption></figure>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> معظم فقرات محوري جودة الخدمة والثقة جاءت بمستوى مرتفع (يمين خط الصفر في مخطط الشرائط)، بينما تمركزت فقرات الرضا حول الحياد، ما يكشف فجوة بين تقييم الخدمة ذاتها ومستوى الرضا العام عنها.</div>
+</section>
+
+<section class="card alt2" id="dims">
+  <h2><span class="chip">٣</span> تحليل المحاور</h2>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المحور</th>
+      <th>عدد الفقرات</th>
+      <th>المتوسط الحسابي</th>
+      <th>الانحراف المعياري</th>
+      <th>أقل قيمة</th>
+      <th>أكبر قيمة</th>
+      <th>الترتيب</th>
+      <th>المستوى</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>جودة الخدمة</td>
+      <td>4</td>
+      <td>3.934</td>
+      <td>0.7</td>
+      <td>2.25</td>
+      <td>5</td>
+      <td>1</td>
+      <td>مرتفع</td>
+    </tr>
+    <tr>
+      <td>الرضا</td>
+      <td>3</td>
+      <td>3.347</td>
+      <td>0.899</td>
+      <td>1.33</td>
+      <td>5</td>
+      <td>3</td>
+      <td>متوسط</td>
+    </tr>
+    <tr>
+      <td>الثقة</td>
+      <td>3</td>
+      <td>3.776</td>
+      <td>0.811</td>
+      <td>1.33</td>
+      <td>5</td>
+      <td>2</td>
+      <td>مرتفع</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="figgrid">
+    <figure class="fig"><img src="assets/charts/dimension_means.png" alt="مقارنة متوسطات المحاور" loading="lazy"><figcaption>مقارنة متوسطات المحاور</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/dimensions_radar.png" alt="الملف الإشعاعي للمحاور" loading="lazy"><figcaption>الملف الإشعاعي للمحاور</figcaption></figure>
+  </div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> تشير النتائج إلى أن اتجاهات أفراد العينة نحو محاور الاستبيان جاءت بمستوى (مرتفع) بشكل عام، حيث بلغ المتوسط العام للمحاور 3.69، وهو ما يعكس اتجاه نحو الموافقة. وقد جاء محور (جودة الخدمة) في المرتبة الأولى بمتوسط حسابي 3.93 وانحراف معياري 0.70 وبمستوى (مرتفع)، بينما جاء محور (الرضا) في المرتبة الأخيرة بمتوسط حسابي 3.35 وبمستوى (متوسط).</div>
+</section>
+
+<section class="card" id="quality">
+  <h2><span class="chip">٤</span> جودة البيانات</h2>
+  <p>فحص آلي للاستجابات منخفضة الجودة قبل الوثوق بالنتائج: الأنماط الثابتة
+  (Straightlining)، التباين المنخفض، النقص المرتفع، القيم الشاذة متعددة المتغيرات
+  (مسافة ماهالانوبس)، والإجابات النصية الضعيفة أو المكررة.</p>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المؤشر</th>
+      <th>عدد الحالات</th>
+      <th>النسبة %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>نمط ثابت (Straightlining)</td>
+      <td>9</td>
+      <td>4.1</td>
+    </tr>
+    <tr>
+      <td>تباين منخفض</td>
+      <td>27</td>
+      <td>12.3</td>
+    </tr>
+    <tr>
+      <td>نقص مرتفع في الإجابات</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>قيمة شاذة متعددة المتغيرات</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>إجابة ضعيفة (ملاحظات)</td>
+      <td>25</td>
+      <td>11.4</td>
+    </tr>
+    <tr>
+      <td>إجابة مكررة (ملاحظات)</td>
+      <td>187</td>
+      <td>85</td>
+    </tr>
+    <tr>
+      <td>مشاركون لديهم مؤشران فأكثر</td>
+      <td>47</td>
+      <td>21.4</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> رُصدت حالات قليلة من الأنماط الثابتة والقيم الشاذة (أقل من 5% من العينة). توصي المكتبة بمراجعتها يدوياً عبر الجدول التفصيلي في ملف Excel قبل اتخاذ أي قرار بالاستبعاد — فلا يُحذف أي مشارك آلياً.</div>
+</section>
+
+<section class="card alt" id="rel">
+  <h2><span class="chip">٥</span> الثبات Reliability</h2>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المحور</th>
+      <th>عدد الفقرات</th>
+      <th>معامل كرونباخ ألفا</th>
+      <th>معامل أوميغا (ماكدونالد)</th>
+      <th>الثبات المركب CR</th>
+      <th>متوسط التباين المستخرج AVE</th>
+      <th>التفسير</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>جودة الخدمة</td>
+      <td>4</td>
+      <td>0.81</td>
+      <td>0.811</td>
+      <td>0.811</td>
+      <td>0.518</td>
+      <td>ثبات جيد</td>
+    </tr>
+    <tr>
+      <td>الرضا</td>
+      <td>3</td>
+      <td>0.839</td>
+      <td>0.84</td>
+      <td>0.84</td>
+      <td>0.638</td>
+      <td>ثبات جيد</td>
+    </tr>
+    <tr>
+      <td>الثقة</td>
+      <td>3</td>
+      <td>0.826</td>
+      <td>0.827</td>
+      <td>0.827</td>
+      <td>0.615</td>
+      <td>ثبات جيد</td>
+    </tr>
+    <tr>
+      <td>الاستبيان ككل</td>
+      <td>10</td>
+      <td>0.671</td>
+      <td>0.618</td>
+      <td></td>
+      <td></td>
+      <td>ثبات ضعيف نسبياً</td>
+    </tr>
+  </tbody>
+</table></div>
+  <figure class="fig"><img src="assets/charts/reliability.png" alt="ألفا كرونباخ وأوميغا ماكدونالد لكل محور مقابل الحد الأدنى 0.70" loading="lazy"><figcaption>ألفا كرونباخ وأوميغا ماكدونالد لكل محور مقابل الحد الأدنى 0.70</figcaption></figure>
+  <h3>ارتباط الفقرة بالمجموع المصحح (محور جودة الخدمة)</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>الفقرة</th>
+      <th>معامل ارتباط الفقرة بالمجموع المصحح</th>
+      <th>ألفا عند حذف الفقرة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Q1</td>
+      <td>0.67</td>
+      <td>0.74</td>
+    </tr>
+    <tr>
+      <td>Q2</td>
+      <td>0.602</td>
+      <td>0.774</td>
+    </tr>
+    <tr>
+      <td>Q3</td>
+      <td>0.609</td>
+      <td>0.771</td>
+    </tr>
+    <tr>
+      <td>Q4</td>
+      <td>0.63</td>
+      <td>0.761</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> أظهرت نتائج الثبات أن قيمة معامل كرونباخ ألفا للاستبيان ككل بلغت 0.671، مما يشير إلى ثبات ضعيف نسبياً لفقرات الأداة. وتراوحت قيم ألفا للمحاور بين 0.810 و0.839، وهي قيم تدعم في مجملها الاتساق الداخلي لأداة الدراسة. كما تم حساب معامل أوميغا (ماكدونالد) بوصفه مؤشراً حديثاً أقل تحفظاً من ألفا عند اختلاف تشبعات الفقرات. ويلاحظ أن حذف أي فقرة لا يرفع ألفا بشكل جوهري، ما يدعم الإبقاء على جميع الفقرات.</div>
+</section>
+
+<section class="card alt2" id="valid">
+  <h2><span class="chip">٦</span> الصدق Validity</h2>
+  <h3>كفاية العينة وكروية المصفوفة</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>الاختبار</th>
+      <th>القيمة</th>
+      <th>التفسير</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>اختبار KMO لكفاية العينة</td>
+      <td>0.74</td>
+      <td>كفاية العينة جيدة</td>
+    </tr>
+    <tr>
+      <td>اختبار بارتليت Chi-square</td>
+      <td>718.335</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>القيمة الاحتمالية p لاختبار بارتليت</td>
+      <td>0</td>
+      <td>مصفوفة الارتباط مناسبة للتحليل العاملي</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> بلغت قيمة اختبار KMO لكفاية العينة 0.740، وهي قيمة مناسبة لإجراء التحليل العاملي، كما جاء اختبار بارتليت دالاً إحصائياً (p = 0.0000)، مما يدعم صلاحية مصفوفة الارتباط للتحليل العاملي الاستكشافي.</div>
+  <h3>التحليل العاملي الاستكشافي (Varimax)</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>الفقرة</th>
+      <th>العامل 1</th>
+      <th>العامل 2</th>
+      <th>العامل 3</th>
+      <th>الشيوع (Communality)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Q1</td>
+      <td>0.776</td>
+      <td>0.017</td>
+      <td>0.069</td>
+      <td>0.608</td>
+    </tr>
+    <tr>
+      <td>Q2</td>
+      <td>0.667</td>
+      <td>-0.03</td>
+      <td>0.058</td>
+      <td>0.449</td>
+    </tr>
+    <tr>
+      <td>Q3</td>
+      <td>0.666</td>
+      <td>-0.045</td>
+      <td>0.04</td>
+      <td>0.447</td>
+    </tr>
+    <tr>
+      <td>Q4</td>
+      <td>0.713</td>
+      <td>0.003</td>
+      <td>0.007</td>
+      <td>0.508</td>
+    </tr>
+    <tr>
+      <td>Q5</td>
+      <td>0.029</td>
+      <td>0.756</td>
+      <td>-0.001</td>
+      <td>0.573</td>
+    </tr>
+    <tr>
+      <td>Q6</td>
+      <td>-0.028</td>
+      <td>0.852</td>
+      <td>0.034</td>
+      <td>0.728</td>
+    </tr>
+    <tr>
+      <td>Q7</td>
+      <td>-0.064</td>
+      <td>0.788</td>
+      <td>0.06</td>
+      <td>0.629</td>
+    </tr>
+    <tr>
+      <td>Q8</td>
+      <td>0.015</td>
+      <td>0.028</td>
+      <td>0.819</td>
+      <td>0.672</td>
+    </tr>
+    <tr>
+      <td>Q9</td>
+      <td>0.021</td>
+      <td>0.047</td>
+      <td>0.769</td>
+      <td>0.595</td>
+    </tr>
+    <tr>
+      <td>Q10</td>
+      <td>0.122</td>
+      <td>0.015</td>
+      <td>0.756</td>
+      <td>0.587</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المؤشر</th>
+      <th>العامل 1</th>
+      <th>العامل 2</th>
+      <th>العامل 3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>الجذر الكامن</td>
+      <td>2.019</td>
+      <td>1.926</td>
+      <td>1.849</td>
+    </tr>
+    <tr>
+      <td>نسبة التباين المفسر</td>
+      <td>0.202</td>
+      <td>0.193</td>
+      <td>0.185</td>
+    </tr>
+    <tr>
+      <td>التباين التراكمي</td>
+      <td>0.202</td>
+      <td>0.394</td>
+      <td>0.579</td>
+    </tr>
+  </tbody>
+</table></div>
+  <figure class="fig"><img src="assets/charts/scree_plot.png" alt="مخطط الجذور الكامنة مع محك كايزر (جذر كامن = 1)" loading="lazy"><figcaption>مخطط الجذور الكامنة مع محك كايزر (جذر كامن = 1)</figcaption></figure>
+  <h3>الصدق التمييزي</h3>
+  <p>مصفوفة <strong>فورنيل-لاركر</strong> (الجذر التربيعي لـ AVE على القطر يجب أن يفوق
+  ارتباطات المحور بغيره) ومؤشر <strong>HTMT</strong> (يفضل أن يقل عن 0.85):</p>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المحور</th>
+      <th>جودة الخدمة</th>
+      <th>الرضا</th>
+      <th>الثقة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>جودة الخدمة</td>
+      <td>0.72</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>الرضا</td>
+      <td>-0.051</td>
+      <td>0.799</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>الثقة</td>
+      <td>0.085</td>
+      <td>0.042</td>
+      <td>0.784</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المحور</th>
+      <th>جودة الخدمة</th>
+      <th>الرضا</th>
+      <th>الثقة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>جودة الخدمة</td>
+      <td>—</td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>الرضا</td>
+      <td>0.077</td>
+      <td>—</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>الثقة</td>
+      <td>0.103</td>
+      <td>0.055</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> تشبعت فقرات كل محور على عاملها النظري، وجاءت قيم HTMT أدنى بكثير من 0.85، كما فاق الجذر التربيعي لـ AVE الارتباطات البينية — وكلها أدلة متقاطعة على تمايز المحاور الثلاثة وصلاحية بنية الأداة.</div>
+</section>
+
+<section class="card" id="tests">
+  <h2><span class="chip">٧</span> الاختبارات الاستدلالية</h2>
+  <p>تختار المكتبة الاختبار آلياً وفق فحص شابيرو-ويلك داخل كل مجموعة، وتُرفق
+  <strong>حجم الأثر</strong> المناسب (Cohen's d، η²، ε²، rank-biserial r).</p>
+  <h3>الفروق حسب الجنس</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المتغير التابع</th>
+      <th>الاختبار</th>
+      <th>قيمة الإحصائي</th>
+      <th>القيمة الاحتمالية p</th>
+      <th>حجم الأثر</th>
+      <th>متوسطات المجموعات</th>
+      <th>النتيجة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>جودة الخدمة</td>
+      <td>اختبار مان-ويتني U</td>
+      <td>4,686</td>
+      <td>0.007</td>
+      <td>Rank-biserial r = 0.211</td>
+      <td>أنثى: 3.78 / ذكر: 4.05</td>
+      <td>دالة إحصائياً</td>
+    </tr>
+    <tr>
+      <td>الرضا</td>
+      <td>اختبار مان-ويتني U</td>
+      <td>4,929.5</td>
+      <td>0.03</td>
+      <td>Rank-biserial r = 0.170</td>
+      <td>أنثى: 3.18 / ذكر: 3.47</td>
+      <td>دالة إحصائياً</td>
+    </tr>
+    <tr>
+      <td>الثقة</td>
+      <td>اختبار مان-ويتني U</td>
+      <td>6,315</td>
+      <td>0.416</td>
+      <td>Rank-biserial r = -0.064</td>
+      <td>أنثى: 3.85 / ذكر: 3.72</td>
+      <td>غير دالة إحصائياً</td>
+    </tr>
+  </tbody>
+</table></div>
+  <figure class="fig"><img src="assets/charts/box_gender.png" alt="توزيع درجات الرضا حسب الجنس" loading="lazy"><figcaption>توزيع درجات الرضا حسب الجنس</figcaption></figure>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> أظهرت نتائج اختبارات الفروق وجود فروق دالة إحصائياً عند مستوى 0.05 تُعزى لمتغير (الجنس) في: جودة الخدمة، الرضا، بينما لم تكن الفروق دالة في بقية المحاور.</div>
+  <h3>الفروق حسب المستوى التعليمي</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المتغير التابع</th>
+      <th>الاختبار</th>
+      <th>قيمة الإحصائي</th>
+      <th>القيمة الاحتمالية p</th>
+      <th>حجم الأثر</th>
+      <th>متوسطات المجموعات</th>
+      <th>النتيجة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>جودة الخدمة</td>
+      <td>اختبار كروسكال-واليس</td>
+      <td>1.199</td>
+      <td>0.753</td>
+      <td>Epsilon squared = -0.008</td>
+      <td>ماجستير: 3.93 / دكتوراه: 4.06 / بكالوريوس: 3.92 / ثانوي: 3.92</td>
+      <td>غير دالة إحصائياً</td>
+    </tr>
+    <tr>
+      <td>الرضا</td>
+      <td>اختبار كروسكال-واليس</td>
+      <td>2.751</td>
+      <td>0.432</td>
+      <td>Epsilon squared = -0.001</td>
+      <td>ماجستير: 3.28 / دكتوراه: 3.49 / بكالوريوس: 3.42 / ثانوي: 3.14</td>
+      <td>غير دالة إحصائياً</td>
+    </tr>
+    <tr>
+      <td>الثقة</td>
+      <td>اختبار كروسكال-واليس</td>
+      <td>0.616</td>
+      <td>0.893</td>
+      <td>Epsilon squared = -0.011</td>
+      <td>ماجستير: 3.82 / دكتوراه: 3.85 / بكالوريوس: 3.74 / ثانوي: 3.76</td>
+      <td>غير دالة إحصائياً</td>
+    </tr>
+  </tbody>
+</table></div>
+  <figure class="fig"><img src="assets/charts/box_edu.png" alt="توزيع درجات الرضا حسب المستوى التعليمي" loading="lazy"><figcaption>توزيع درجات الرضا حسب المستوى التعليمي</figcaption></figure>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> لم تُظهر نتائج اختبارات الفروق وجود فروق دالة إحصائياً عند مستوى 0.05 في أي من المحاور تُعزى لمتغير (المستوى التعليمي). وحيثما غابت الدلالة، تبقى أحجام الأثر الصغيرة مؤشراً على تجانس التقييم بين الفئات.</div>
+</section>
+
+<section class="card alt" id="corr">
+  <h2><span class="chip">٨</span> الارتباط والانحدار</h2>
+  <figure class="fig"><img src="assets/charts/correlation_heatmap.png" alt="مصفوفة ارتباط بيرسون بين درجات المحاور (ألوان Parula)" loading="lazy"><figcaption>مصفوفة ارتباط بيرسون بين درجات المحاور (ألوان Parula)</figcaption></figure>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> أظهرت مصفوفة الارتباط علاقات متفاوتة بين المحاور دون ارتباطات قوية دالة إحصائياً.</div>
+  <h3>الانحدار الخطي: التنبؤ بالرضا</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المؤشر</th>
+      <th>القيمة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>المتغير التابع</td>
+      <td>الرضا</td>
+    </tr>
+    <tr>
+      <td>حجم العينة</td>
+      <td>220</td>
+    </tr>
+    <tr>
+      <td>معامل التحديد R²</td>
+      <td>0.005</td>
+    </tr>
+    <tr>
+      <td>R² المعدل</td>
+      <td>-0.004</td>
+    </tr>
+    <tr>
+      <td>إحصائي F</td>
+      <td>0.523</td>
+    </tr>
+    <tr>
+      <td>القيمة الاحتمالية للنموذج</td>
+      <td>0.594</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>المتغير</th>
+      <th>المعامل B</th>
+      <th>الخطأ المعياري</th>
+      <th>قيمة t</th>
+      <th>القيمة الاحتمالية p</th>
+      <th>النتيجة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>الثابت</td>
+      <td>3.432</td>
+      <td>0.431</td>
+      <td>7.964</td>
+      <td>0</td>
+      <td>دالة إحصائياً</td>
+    </tr>
+    <tr>
+      <td>جودة الخدمة</td>
+      <td>-0.071</td>
+      <td>0.087</td>
+      <td>-0.815</td>
+      <td>0.416</td>
+      <td>غير دالة إحصائياً</td>
+    </tr>
+    <tr>
+      <td>الثقة</td>
+      <td>0.052</td>
+      <td>0.075</td>
+      <td>0.684</td>
+      <td>0.494</td>
+      <td>غير دالة إحصائياً</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> فسّر النموذج نحو 0% من تباين الرضا (R² = 0.005). في هذه البيانات التجريبية المستقلة المحاور تبقى القدرة التفسيرية محدودة بطبيعة التوليد العشوائي؛ وفي البيانات الحقيقية يُتوقع أن تكون جودة الخدمة منبئاً قوياً بالرضا.</div>
+</section>
+
+<section class="card alt2" id="text">
+  <h2><span class="chip">٩</span> تحليل الإجابات المفتوحة</h2>
+  <h3>أكثر الكلمات المفتاحية تكراراً</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>الكلمة المفتاحية</th>
+      <th>التكرار</th>
+      <th>النسبة %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>الاجراءات</td>
+      <td>26</td>
+      <td>2.28</td>
+    </tr>
+    <tr>
+      <td>شيء</td>
+      <td>26</td>
+      <td>2.28</td>
+    </tr>
+    <tr>
+      <td>الخدمه</td>
+      <td>25</td>
+      <td>2.2</td>
+    </tr>
+    <tr>
+      <td>سرعه</td>
+      <td>25</td>
+      <td>2.2</td>
+    </tr>
+    <tr>
+      <td>جيد</td>
+      <td>25</td>
+      <td>2.2</td>
+    </tr>
+    <tr>
+      <td>تحسين</td>
+      <td>23</td>
+      <td>2.02</td>
+    </tr>
+    <tr>
+      <td>تجربه</td>
+      <td>15</td>
+      <td>1.32</td>
+    </tr>
+    <tr>
+      <td>رايعه</td>
+      <td>15</td>
+      <td>1.32</td>
+    </tr>
+    <tr>
+      <td>عام</td>
+      <td>15</td>
+      <td>1.32</td>
+    </tr>
+    <tr>
+      <td>والتواصل</td>
+      <td>15</td>
+      <td>1.32</td>
+    </tr>
+    <tr>
+      <td>واضح</td>
+      <td>15</td>
+      <td>1.32</td>
+    </tr>
+    <tr>
+      <td>ومريح</td>
+      <td>15</td>
+      <td>1.32</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="figgrid">
+    <figure class="fig"><img src="assets/charts/keywords_notes.png" alt="الكلمات المفتاحية الأكثر تكراراً في الملاحظات" loading="lazy"><figcaption>الكلمات المفتاحية الأكثر تكراراً في الملاحظات</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/sentiment_notes.png" alt="توزيع المشاعر في الإجابات المفتوحة" loading="lazy"><figcaption>توزيع المشاعر في الإجابات المفتوحة</figcaption></figure>
+  </div>
+  <h3>توزيع المشاعر</h3>
+  <div class="tblwrap"><table class="dataframe tbl">
+  <thead>
+    <tr style="text-align: center;">
+      <th>التصنيف</th>
+      <th>العدد</th>
+      <th>النسبة %</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>إيجابي</td>
+      <td>5</td>
+      <td>38.5</td>
+    </tr>
+    <tr>
+      <td>محايد</td>
+      <td>4</td>
+      <td>30.8</td>
+    </tr>
+    <tr>
+      <td>سلبي</td>
+      <td>4</td>
+      <td>30.8</td>
+    </tr>
+  </tbody>
+</table></div>
+  <h3>اقتباسات تمثيلية</h3>
+  <div class="note">«التطبيق سهل الاستخدام لكن يحتاج إلى تحسين في وضوح الإجراءات»</div><div class="note">«الخدمة ممتازة والموظفون متعاونون جداً وأشكرهم على سرعة الإنجاز»</div><div class="note">«هناك صعوبة في الوصول إلى المعلومات المطلوبة والموقع معقد»</div>
+  <div class="interp"><strong class="lbl">📌 التفسير:</strong> أظهر تحليل الإجابات المفتوحة للسؤال (ملاحظات) أن أكثر الكلمات المفتاحية تكراراً هي: الاجراءات، شيء، الخدمه، سرعه، جيد. كما أشار تحليل المشاعر إلى أن الاتجاه العام للإجابات يميل إلى الطابع (إيجابي)، بواقع 38.5% إجابات إيجابية، و30.8% إجابات محايدة، و30.8% إجابات سلبية. ويمكن تعميق هذا التحليل عبر تمرير دالة llm_callable لأي نموذج ذكاء اصطناعي (محلي للخصوصية أو سحابي) لاستخراج المواضيع وتكويد الإجابات.</div>
+</section>
+
+<section class="card">
+  <h2><span class="chip">١٠</span> حمّل المخرجات كاملة</h2>
+  <div class="toc">
+    <a href="downloads/report_ar.docx">📄 تقرير Word</a>
+    <a href="downloads/results_ar.xlsx">📊 جداول Excel</a>
+    <a href="downloads/results.json">🗂️ JSON</a>
+    <a href="downloads/full_example_ar.ipynb">📓 الدفتر التطبيقي</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  صُممت وطُورت بواسطة <strong>د. مروان رودان</strong> · مكتبة
+  <a href="https://pypi.org/project/arabic-survey-analyzer/">arabic-survey-analyzer</a>
+  v0.1.0 · رخصة MIT · <a href="https://github.com/merwanroudane/surveyarabic">المستودع على GitHub</a>
+  · <a href="mailto:merwanroudane920@gmail.com">merwanroudane920@gmail.com</a>
+</footer>
+</body></html>

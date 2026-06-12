@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArabicSurveyAnalyzer — محلل الاستبيانات العربية</title>
+<meta name="description" content="ArabicSurveyAnalyzer — مكتبة بايثون لتحليل الاستبيانات العربية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+</head>
+<body>
+<nav class="topbar">
+  <span class="brand">📊 Arabic<span>Survey</span>Analyzer</span>
+  <a class="nl active" href="index.html">الرئيسية</a>
+  <a class="nl " href="results.html">النتائج والتفسير</a>
+  <a class="nl " href="concepts.html">المفاهيم الإحصائية</a>
+  <a class="nl " href="notebook.html">الدفتر التطبيقي</a>
+  <a class="nl" href="https://pypi.org/project/arabic-survey-analyzer/" target="_blank">PyPI ⬇</a>
+  <a class="nl" href="https://github.com/merwanroudane/surveyarabic" target="_blank">GitHub ⭐</a>
+</nav>
+
+<header class="hero">
+  <h1>☀️ محلل الاستبيانات العربية <span class="latin">ArabicSurveyAnalyzer</span></h1>
+  <p class="tag">مكتبة Python ذكية تحوّل ملف الاستبيان الخام (Excel / CSV) إلى تقرير عربي
+  أكاديمي كامل: تحليل وصفي، ثبات وصدق، اختبارات استدلالية، تحليل الإجابات المفتوحة،
+  ورسوم بيانية أنيقة — كل ذلك بأوامر قليلة.</p>
+  <div class="btnrow">
+    <a class="btn primary" href="https://pypi.org/project/arabic-survey-analyzer/">📦 pip install arabic-survey-analyzer</a>
+    <a class="btn ghost" href="results.html">🔎 شاهد النتائج الكاملة</a>
+    <a class="btn ghost" href="notebook.html">📓 الدفتر التطبيقي</a>
+  </div>
+</header>
+<main>
+
+<section class="card">
+  <h2><span class="chip">١</span> لماذا هذه المكتبة؟</h2>
+  <p>يقضي الباحث العربي ساعات في تحليل استبيانه يدوياً عبر SPSS أو Excel ثم إعادة كتابة
+  الجداول والفقرات بالعربية. تختصر <code class="inline">arabic-survey-analyzer</code>
+  هذا المسار بالكامل: <strong>اقرأ البيانات → حلّل → فسّر → صدّر تقريراً عربياً جاهزاً</strong>
+  بصيغة Word وExcel وJSON مع رسوم PNG بجودة النشر، وبدعم كامل لاتجاه الكتابة من اليمين إلى اليسار.</p>
+  <div class="grid">
+    <div class="feat"><div class="ic">📋</div><h4>تحليل وصفي شامل</h4><p>تكرارات ونسب ومتوسطات وانحرافات وترتيب الفقرات مع تفسير آلي لمستوى الموافقة.</p></div>
+    <div class="feat"><div class="ic">🎚️</div><h4>مقاييس ليكرت</h4><p>ثلاثي وخماسي وسباعي، بتحويل تلقائي للنص العربي إلى أرقام مهما اختلفت الصياغة.</p></div>
+    <div class="feat"><div class="ic">🛡️</div><h4>الثبات والصدق</h4><p>ألفا كرونباخ، أوميغا ماكدونالد، CR وAVE، KMO وبارتليت، EFA، فورنيل-لاركر، HTMT.</p></div>
+    <div class="feat"><div class="ic">⚖️</div><h4>اختبارات ذكية</h4><p>اختيار آلي بين المعلمي واللامعلمي وفق التوزيع الطبيعي، مع حجم الأثر لكل اختبار.</p></div>
+    <div class="feat"><div class="ic">🧹</div><h4>جودة الاستجابات</h4><p>كشف الأنماط الثابتة والقيم الشاذة والإجابات الضعيفة — دون حذف آلي لأي مشارك.</p></div>
+    <div class="feat"><div class="ic">💬</div><h4>الإجابات المفتوحة</h4><p>كلمات مفتاحية، تحليل مشاعر عربي معجمي، اقتباسات تمثيلية، وربط اختياري بأي نموذج ذكاء اصطناعي.</p></div>
+    <div class="feat"><div class="ic">🎨</div><h4>رسوم بألوان Parula</h4><p>مخططات ليكرت المتباعدة، الرادار، الخرائط الحرارية — بألوان MATLAB الأصلية ودعم عربي كامل.</p></div>
+    <div class="feat"><div class="ic">📄</div><h4>تقرير Word عربي RTL</h4><p>صفحة عنوان، جداول منسقة، رسوم مدمجة، فقرات نتائج ومناقشة وتوصيات مولدة آلياً.</p></div>
+  </div>
+</section>
+
+<section class="card alt">
+  <h2><span class="chip">٢</span> البدء في 60 ثانية</h2>
+<pre class="code"><span class="kw">pip install</span> arabic-survey-analyzer</pre>
+<pre class="code"><span class="kw">from</span> arabic_survey_analyzer <span class="kw">import</span> SurveyAnalyzer
+
+analyzer = SurveyAnalyzer(<span class="st">"survey.xlsx"</span>, researcher=<span class="st">"د. مروان رودان"</span>)
+analyzer.define_likert_scale(<span class="st">"5-point"</span>)
+analyzer.set_dimensions({
+    <span class="st">"جودة الخدمة"</span>: [<span class="st">"Q1"</span>, <span class="st">"Q2"</span>, <span class="st">"Q3"</span>, <span class="st">"Q4"</span>],
+    <span class="st">"الرضا"</span>:       [<span class="st">"Q5"</span>, <span class="st">"Q6"</span>, <span class="st">"Q7"</span>],
+    <span class="st">"الثقة"</span>:       [<span class="st">"Q8"</span>, <span class="st">"Q9"</span>, <span class="st">"Q10"</span>],
+})
+analyzer.set_demographics([<span class="st">"الجنس"</span>, <span class="st">"العمر"</span>])
+analyzer.run_all(group_vars=[<span class="st">"الجنس"</span>], text_cols=[<span class="st">"ملاحظات"</span>])
+analyzer.export_all(<span class="st">"output"</span>)   <span style="color:#999"># Word + Excel + JSON + رسوم</span></pre>
+  <p>📓 المسار الكامل خطوة بخطوة مع كل المخرجات في <a href="notebook.html">الدفتر التطبيقي</a>،
+  والتوثيق التفصيلي في <a href="https://github.com/merwanroudane/surveyarabic#readme">README</a>.</p>
+</section>
+
+<section class="card alt2">
+  <h2><span class="chip">٣</span> لمحة من النتائج (بيانات تجريبية، n = 220)</h2>
+  <div class="figgrid">
+    <figure class="fig"><img src="assets/charts/likert_items.png" alt="توزيع الإجابات على الفقرات — مخطط الشرائط المتباعد" loading="lazy"><figcaption>توزيع الإجابات على الفقرات — مخطط الشرائط المتباعد</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/dimensions_radar.png" alt="الملف الإشعاعي لمحاور الاستبيان" loading="lazy"><figcaption>الملف الإشعاعي لمحاور الاستبيان</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/reliability.png" alt="معاملات الثبات (ألفا وأوميغا) مقابل حد 0.70" loading="lazy"><figcaption>معاملات الثبات (ألفا وأوميغا) مقابل حد 0.70</figcaption></figure>
+    <figure class="fig"><img src="assets/charts/correlation_heatmap.png" alt="مصفوفة الارتباط بين المحاور بألوان Parula" loading="lazy"><figcaption>مصفوفة الارتباط بين المحاور بألوان Parula</figcaption></figure>
+  </div>
+  <div class="interp"><strong class="lbl">📌 خلاصة المثال:</strong>
+  جاء محور (جودة الخدمة) أولاً بمتوسط 3.93 وبمستوى
+  (مرتفع)، وبلغ ثبات الأداة ككل (ألفا = 0.67).
+  <a href="results.html">جميع الجداول والرسوم مع التفسير الكامل ↩</a></div>
+</section>
+
+<section class="card">
+  <h2><span class="chip">٤</span> المؤلف</h2>
+  <div class="author">
+    <div class="avatar">👨‍🏫</div>
+    <div>
+      <h3>د. مروان رودان — Dr Merwan Roudane</h3>
+      <p style="margin:.2rem 0">باحث ومطور حزم إحصائية في الاقتصاد القياسي وتحليل البيانات؛
+      مؤلف حزم R على CRAN منها <code class="inline">QuantileOnQuantile</code>،
+      <code class="inline">mqqr</code>، <code class="inline">qqkrls</code>،
+      <code class="inline">mqqcause</code>.</p>
+      <div class="links">
+        <a href="https://github.com/merwanroudane">💻 GitHub</a>
+        <a href="https://github.com/merwanroudane/surveyarabic">📂 مستودع المكتبة</a>
+        <a href="https://pypi.org/project/arabic-survey-analyzer/">📦 PyPI</a>
+        <a href="mailto:merwanroudane920@gmail.com">📧 merwanroudane920@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card alt">
+  <h2><span class="chip">٥</span> التحميلات</h2>
+  <div class="toc">
+    <a href="downloads/report_ar.docx">📄 تقرير Word الكامل</a>
+    <a href="downloads/results_ar.xlsx">📊 جداول Excel</a>
+    <a href="downloads/results.json">🗂️ النتائج JSON</a>
+    <a href="downloads/full_example_ar.ipynb">📓 دفتر Jupyter</a>
+  </div>
+  <div class="note">⚠️ <strong>تنبيه منهجي:</strong> التفسيرات الآلية ومخرجات الذكاء الاصطناعي
+  احتمالية وليست حكماً نهائياً، ولا تغني عن الحكم العلمي للباحث. لا تُحذف أي استجابة آلياً،
+  ولا تُرسل بيانات حساسة لأي خدمة خارجية دون موافقة.</div>
+</section>
+</main>
+
+<footer>
+  صُممت وطُورت بواسطة <strong>د. مروان رودان</strong> · مكتبة
+  <a href="https://pypi.org/project/arabic-survey-analyzer/">arabic-survey-analyzer</a>
+  v0.1.0 · رخصة MIT · <a href="https://github.com/merwanroudane/surveyarabic">المستودع على GitHub</a>
+  · <a href="mailto:merwanroudane920@gmail.com">merwanroudane920@gmail.com</a>
+</footer>
+</body></html>

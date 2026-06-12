@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المفاهيم الإحصائية — ArabicSurveyAnalyzer</title>
+<meta name="description" content="ArabicSurveyAnalyzer — مكتبة بايثون لتحليل الاستبيانات العربية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+</head>
+<body>
+<nav class="topbar">
+  <span class="brand">📊 Arabic<span>Survey</span>Analyzer</span>
+  <a class="nl " href="index.html">الرئيسية</a>
+  <a class="nl " href="results.html">النتائج والتفسير</a>
+  <a class="nl active" href="concepts.html">المفاهيم الإحصائية</a>
+  <a class="nl " href="notebook.html">الدفتر التطبيقي</a>
+  <a class="nl" href="https://pypi.org/project/arabic-survey-analyzer/" target="_blank">PyPI ⬇</a>
+  <a class="nl" href="https://github.com/merwanroudane/surveyarabic" target="_blank">GitHub ⭐</a>
+</nav>
+
+<header class="hero" style="padding:2.6rem 6vw 3rem">
+  <h1>🎓 المفاهيم الإحصائية بلغة بسيطة</h1>
+  <p class="tag">كل مفهوم تستخدمه المكتبة — ما معناه؟ ومتى يُقبل؟ وكيف يُفسَّر في تقريرك؟</p>
+</header>
+<main><section class="card"><div class="grid">
+<div class="feat"><div class="ic">🎚️</div><h4>مقياس ليكرت Likert Scale</h4><p>سلم استجابة متدرج (ثلاثي/خماسي/سباعي) يقيس شدة الاتجاه نحو عبارة. تُحوَّل الإجابات النصية إلى أرقام، ويُفسَّر المتوسط وفق أثلاث المدى: منخفض، متوسط، مرتفع. القاعدة للخماسي: منخفض ≤ 2.33، متوسط ≤ 3.67، مرتفع أكبر من ذلك.</p></div><div class="feat"><div class="ic">📏</div><h4>المتوسط والانحراف المعياري</h4><p>المتوسط يلخص اتجاه الاستجابة العام، والانحراف المعياري يقيس تشتتها حوله؛ انحراف صغير يعني إجماعاً، وكبير يعني تبايناً في الآراء يستحق تحليل الفروق بين الفئات.</p></div><div class="feat"><div class="ic">🧮</div><h4>كرونباخ ألفا Cronbach's α</h4><p>أشهر مؤشرات الاتساق الداخلي: هل تقيس فقرات المحور الشيء نفسه؟ مقبول ≥ 0.70، جيد ≥ 0.80؛ وقيم تفوق 0.95 قد تشير إلى تكرار زائد بين الفقرات لا إلى جودة.</p></div><div class="feat"><div class="ic">Ω</div><h4>أوميغا ماكدونالد McDonald's ω</h4><p>بديل حديث لألفا يُحسب من تشبعات نموذج عاملي أحادي، ولا يفترض تساوي تشبعات الفقرات (tau-equivalence)؛ لذا يوصى بإيراده بجانب ألفا في الدراسات المحكمة.</p></div><div class="feat"><div class="ic">🧱</div><h4>الثبات المركب CR ومتوسط التباين المستخرج AVE</h4><p>مؤشرا نماذج القياس: CR ≥ 0.70 يدعم ثبات البناء، وAVE ≥ 0.50 يعني أن العامل يفسر نصف تباين فقراته على الأقل (الصدق التقاربي).</p></div><div class="feat"><div class="ic">🎯</div><h4>الصدق Validity</h4><p>هل تقيس الأداة ما صُممت لقياسه؟ يشمل صدق الاتساق الداخلي (ارتباط الفقرة بمحورها)، والصدق البنائي عبر التحليل العاملي، والتقاربي (AVE) والتمييزي (فورنيل-لاركر وHTMT).</p></div><div class="feat"><div class="ic">📐</div><h4>اختبار KMO</h4><p>مؤشر كفاية العينة للتحليل العاملي: قيمته بين 0 و1، ويُقبل من 0.60، ويُعد جيداً من 0.70 وممتازاً من 0.90. القيم المنخفضة تعني أن الارتباطات الجزئية تفسد البنية العاملية.</p></div><div class="feat"><div class="ic">⚪</div><h4>اختبار بارتليت للكروية</h4><p>يختبر فرضية أن مصفوفة الارتباط مصفوفة وحدة (لا علاقات بين الفقرات). دلالته (p < 0.05) شرط لازم قبل إجراء التحليل العاملي.</p></div><div class="feat"><div class="ic">🧭</div><h4>التحليل العاملي الاستكشافي EFA</h4><p>يكشف الأبعاد الكامنة وراء الفقرات عبر التشبعات Loadings. يُحدد عدد العوامل بمحك كايزر (جذر كامن > 1) أو بمخطط Scree، ويُدوَّر الحل (Varimax) لتسهيل التفسير. التشبع المقبول عادة ≥ 0.40.</p></div><div class="feat"><div class="ic">🔀</div><h4>فورنيل-لاركر وHTMT</h4><p>معياران للصدق التمييزي: في فورنيل-لاركر يجب أن يفوق جذر AVE للمحور ارتباطاته بالمحاور الأخرى؛ وفي HTMT تُقارن ارتباطات ما بين المحاور بما داخلها، ويُشترط < 0.85 (أو 0.90 بتساهل).</p></div><div class="feat"><div class="ic">⚖️</div><h4>المعلمي مقابل اللامعلمي</h4><p>الاختبارات المعلمية (t، ANOVA) تفترض اعتدالية التوزيع؛ عند انتهاكها (شابيرو-ويلك p < 0.05) تُستبدل بنظيراتها الرتبية: مان-ويتني وكروسكال-واليس. المكتبة تجري هذا الفحص والاختيار آلياً.</p></div><div class="feat"><div class="ic">📊</div><h4>حجم الأثر Effect Size</h4><p>الدلالة الإحصائية لا تكفي؛ حجم الأثر يقيس أهمية الفرق عملياً: Cohen's d (صغير 0.2، متوسط 0.5، كبير 0.8)، وη² وε² لنسب التباين المفسر، وrank-biserial للاختبارات الرتبية.</p></div><div class="feat"><div class="ic">🔗</div><h4>معاملات الارتباط</h4><p>بيرسون للعلاقات الخطية بين متغيرات كمية، سبيرمان وكندال للرتب أو عند انتهاك الاعتدالية. الإشارة تحدد الاتجاه والقيمة المطلقة تحدد القوة (قوي ≥ 0.5 عرفاً).</p></div><div class="feat"><div class="ic">📈</div><h4>الانحدار الخطي</h4><p>نمذجة متغير تابع (كالرضا) بدلالة منبئات (كجودة الخدمة والثقة): R² نسبة التباين المفسر، ومعاملات B تقيس أثر كل منبئ مع ثبات البقية، وتُختبر دلالتها بقيم t وp.</p></div><div class="feat"><div class="ic">🧹</div><h4>الاستجابة غير الجادة Careless Responding</h4><p>أنماط تهدد صدق البيانات: التسطير الثابت Straightlining (إجابة واحدة لكل الفقرات)، تباين شبه معدوم، سرعة إجابة غير منطقية، وتناقضات منطقية. تُرصد كمؤشرات للمراجعة لا للحذف الآلي.</p></div><div class="feat"><div class="ic">🛰️</div><h4>مسافة ماهالانوبس</h4><p>مقياس للشذوذ متعدد المتغيرات يراعي الارتباطات بين الفقرات؛ تُقارن بقاطع توزيع كاي تربيع (p < 0.001) لرصد المشاركين ذوي الأنماط الاستثنائية.</p></div><div class="feat"><div class="ic">💬</div><h4>تحليل المشاعر المعجمي</h4><p>تصنيف النص اعتماداً على معجم كلمات موجبة وسالبة مع معالجة أدوات النفي (لا، لم، غير تقلب القطبية). سريع وشفاف ولا يحتاج إنترنت — ويُكمَّل بنماذج لغوية كبيرة عند الحاجة.</p></div><div class="feat"><div class="ic">🤖</div><h4>الذكاء الاصطناعي في الاستبيانات</h4><p>يُستخدم قبل الجمع (تحسين الصياغة وكشف الأسئلة المزدوجة)، وأثناءه (رصد الإجابات الآلية)، وبعده (تكويد الإجابات المفتوحة وتلخيصها). مخرجاته احتمالية وتظل خاضعة لمراجعة الباحث، ويُفضل نموذج محلي للبيانات الحساسة.</p></div>
+</div></section>
+<section class="card alt">
+  <h2><span class="chip">📚</span> قراءات موصى بها</h2>
+  <ul>
+    <li>Flora, D. B. (2020). <em>Your Coefficient Alpha Is Probably Wrong…</em> — لماذا أوميغا؟</li>
+    <li>Heiberger &amp; Robbins (2014). <em>Design of Diverging Stacked Bar Charts for Likert Scales</em> — أفضل تمثيل بصري لليكرت.</li>
+    <li>Henseler, Ringle &amp; Sarstedt (2015) — مؤشر HTMT للصدق التمييزي.</li>
+    <li>Schroeders et al. (2021) — كشف الاستجابات غير الجادة في بيانات الاستبيان.</li>
+    <li>AAPOR (2024) — <em>LLMs and Survey Research</em>: الفرص والمحاذير.</li>
+  </ul>
+</section></main>
+
+<footer>
+  صُممت وطُورت بواسطة <strong>د. مروان رودان</strong> · مكتبة
+  <a href="https://pypi.org/project/arabic-survey-analyzer/">arabic-survey-analyzer</a>
+  v0.1.0 · رخصة MIT · <a href="https://github.com/merwanroudane/surveyarabic">المستودع على GitHub</a>
+  · <a href="mailto:merwanroudane920@gmail.com">merwanroudane920@gmail.com</a>
+</footer>
+</body></html>
